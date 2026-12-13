@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<!-- Karman Shah's website -->
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staying Without Approving: How Social Media’s Social Lock and AI’s Skill Lock Normalize Dependence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root {
+      --ink: #13243b;
+      --ink-deep: #0f1d31;
+      --paper: #e9ecf1;
+      --mist: #9fb0c6;
+      --rule: #2b4060;
+      --sky: #a9d2f3;
+
+      --measure: 36rem;
+      --wide: 52rem;
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "Literata", Georgia, "Times New Roman", serif;
+      font-optical-sizing: auto;
+      font-size: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-size: 1.1875rem;
+      line-height: 1.65;
+      font-feature-settings: "kern", "liga", "onum";
+      text-rendering: optimizeLegibility;
+    }
+
+    p { margin: 0 0 1.1em; hanging-punctuation: first; }
+
+    a {
+      color: var(--sky);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+    a:hover { text-decoration-thickness: 2px; }
+
+    :focus-visible {
+      outline: 2px solid var(--sky);
+      outline-offset: 3px;
+    }
+
+    .column {
+      max-width: calc(var(--measure) + 2 * var(--gutter));
+      padding-inline: var(--gutter);
+      margin-inline: auto;
+    }
+
+    .wide {
+      max-width: calc(var(--wide) + 2 * var(--gutter));
+      padding-inline: var(--gutter);
+      margin-inline: auto;
+    }
+
+    .title-page {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-block: 4rem 6rem;
+      background: var(--ink-deep);
+    }
+
+    .title-page h1 {
+      margin: 0;
+      max-width: 14ch;
+      font-size: clamp(2.75rem, 7.5vw, 5.25rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      font-variation-settings: "opsz" 72;
+    }
+
+    .title-page .subtitle {
+      margin: 1.5rem 0 0;
+      max-width: 34ch;
+      text-wrap: balance;
+      font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--paper);
+      opacity: 0.85;
+    }
+
+    .title-page .byline {
+      margin: 3rem 0 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--mist);
+    }
+
+    main section {
+      padding-block: 5rem 1rem;
+    }
+
+    main section + section {
+      border-top: 1px solid var(--rule);
+    }
+
+    main h2 {
+      margin: 0 0 1.75rem;
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.2;
+      font-variation-settings: "opsz" 48;
+    }
+
+    .book-photo {
+      float: right;
+      width: 9.5rem;
+      height: auto;
+      margin: .35rem 0 1rem 1.5rem;
+      border-radius: 6px;
+      box-shadow: 0 0 0 1px var(--rule);
+    }
+    @media (max-width: 40rem) {
+      .book-photo { width: 7rem; margin-left: 1rem; }
+    }
+    .clip-note {
+      margin: 0 0 .75rem;
+      color: var(--paper);
+    }
+    blockquote {
+      margin: 1.75rem 0 1.75rem 0;
+      padding: 0.1rem 0 0.1rem 1.5rem;
+      border-left: 2px solid var(--rule);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--paper);
+      opacity: 0.92;
+    }
+    blockquote p { margin-bottom: 0.6em; }
+    blockquote p:last-child { margin-bottom: 0; }
+    blockquote .cite { color: var(--mist); white-space: nowrap; }
+    blockquote ul { margin: 0 0 0.6em; padding-left: 1.25rem; }
+    blockquote li { margin-bottom: 0.2em; }
+
+    figure.fig-chart img { max-width: 34rem; margin-inline: auto; background: #fff; border-radius: 4px; }
+    figure.fig-chart figcaption { max-width: 34rem; margin-inline: auto; }
+
+    figure {
+      margin: 3rem auto;
+    }
+
+    figure img,
+    .video {
+      display: block;
+      width: 100%;
+      background: var(--ink-deep);
+    }
+
+    figure img { height: auto; }
+
+    .video {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+    .video img,
+    .video iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+      display: block;
+    }
+
+    figcaption {
+      margin-top: 0.85rem;
+      max-width: var(--measure);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--mist);
+    }
+    figcaption b {
+      font-weight: 600;
+      color: var(--sky);
+    }
+
+    .works-cited ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .works-cited li {
+      padding-left: 2.25rem;
+      text-indent: -2.25rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      padding-block: 4rem 5rem;
+      font-size: 0.9375rem;
+      color: var(--mist);
+    }
+
+    .title-page .rise {
+      opacity: 0;
+      transform: translateY(1.25rem);
+      animation: rise 1.1s cubic-bezier(.2, .7, .2, 1) forwards;
+    }
+    .title-page h1.rise      { animation-delay: .15s; }
+    .title-page .subtitle    { animation-delay: .55s; }
+    .title-page .byline      { animation-delay: .85s; }
+    .title-page .begin       { animation-delay: 1.25s; }
+
+    @keyframes rise {
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes rise-soft {
+      to { opacity: .85; transform: none; }
+    }
+    .title-page .subtitle.rise { animation-name: rise-soft; }
+
+    .begin {
+      display: inline-block;
+      margin-top: 2.5rem;
+      font-size: 1rem;
+      color: var(--sky);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: .1rem;
+    }
+    .begin:hover { border-bottom-width: 2px; }
+
+    :root { --fill-color: #cfdcee; }
+
+    html { scroll-behavior: smooth; }
+
+    .roadmap ol { list-style: none; margin: 0; padding: 0; position: relative; }
+    .roadmap a {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--mist);
+      font-size: .875rem;
+      line-height: 1.2;
+    }
+    .roadmap .dot {
+      position: relative;
+      z-index: 1;
+      flex: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--rule);
+      transition: background .3s ease, border-color .3s ease, transform .3s ease;
+    }
+    .roadmap a.passed .dot { background: var(--fill-color); border-color: var(--fill-color); }
+    .roadmap a[aria-current="true"] .dot {
+      background: var(--ink-deep);
+      border-color: var(--fill-color);
+      transform: scale(1.35);
+    }
+    .roadmap .label { transition: color .2s ease, transform .2s ease; }
+    .roadmap a[aria-current="true"] { color: var(--sky); }
+    .roadmap a[aria-current="true"] .label { font-weight: 600; }
+    .roadmap a:hover { color: var(--paper); }
+    .roadmap a:hover .label { transform: scale(1.08); }
+    .roadmap a:hover .dot { border-color: var(--paper); transform: scale(1.25); }
+    .roadmap a[aria-current="true"]:hover .dot { transform: scale(1.45); }
+
+    .roadmap ol::before,
+    .roadmap ol::after { content: ""; position: absolute; }
+    .roadmap ol::before { background: var(--rule); }
+    .roadmap ol::after  { background: var(--fill-color); }
+
+    .roadmap {
+      --n: 5;
+      --pad: var(--gutter);
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 10;
+      background: rgba(15, 29, 49, .94);
+      border-bottom: 1px solid var(--rule);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      transform: translateY(-100%);
+      transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+    }
+    .roadmap.shown { transform: none; }
+    .roadmap ol {
+      display: flex;
+      max-width: calc(var(--wide) + 2 * var(--pad));
+      margin: 0 auto;
+      padding: .85rem var(--pad) .75rem;
+    }
+    .roadmap li { flex: 1; display: flex; justify-content: center; }
+    .roadmap a { flex-direction: column-reverse; gap: .45rem; }
+
+    .roadmap ol::before,
+    .roadmap ol::after {
+      top: calc(.85rem + 5px);
+      height: 2px;
+      left: calc(var(--pad) + (100% - 2 * var(--pad)) / (2 * var(--n)));
+    }
+    .roadmap ol::before { right: calc(var(--pad) + (100% - 2 * var(--pad)) / (2 * var(--n))); }
+    .roadmap ol::after {
+      width: calc((100% - 2 * var(--pad)) * (var(--n) - 1) / var(--n));
+      transform-origin: left;
+      transform: scaleX(var(--fill, 0));
+    }
+
+    main section { scroll-margin-top: 4.75rem; }
+
+    .roadmap .label { white-space: nowrap; }
+
+    @media (max-width: 40rem) {
+      .roadmap .label { display: none; }
+      .roadmap ol { padding-block: .8rem; }
+      main section { scroll-margin-top: 2.75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .roadmap, .roadmap .dot { transition: none; }
+    }
+
+    .js figure.wide {
+      opacity: 0;
+      transform: translateY(1.5rem);
+      transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+    }
+    .js figure.wide.seen {
+      opacity: 1;
+      transform: none;
+    }
+
+    .spacing-toggle {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .55rem .9rem .55rem .75rem;
+      font: inherit;
+      font-size: .9375rem;
+      color: var(--paper);
+      background: var(--ink-deep);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .spacing-toggle:hover { border-color: var(--mist); }
+
+    .spacing-toggle .switch {
+      position: relative;
+      width: 1.9rem;
+      height: 1.05rem;
+      border-radius: 999px;
+      background: var(--rule);
+      transition: background .2s ease;
+    }
+    .spacing-toggle .switch::after {
+      content: "";
+      position: absolute;
+      top: .15rem;
+      left: .15rem;
+      width: .75rem;
+      height: .75rem;
+      border-radius: 50%;
+      background: var(--paper);
+      transition: transform .2s ease;
+    }
+    .spacing-toggle[aria-pressed="true"] .switch { background: var(--sky); }
+    .spacing-toggle[aria-pressed="true"] .switch::after {
+      transform: translateX(.85rem);
+      background: var(--ink-deep);
+    }
+
+    html.double-spaced { font-size: 112.5%; }
+    html.double-spaced main p,
+    html.double-spaced blockquote,
+    html.double-spaced .works-cited li {
+      line-height: 2.1;
+    }
+
+    footer .sendoff-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    footer .sendoff-row .sendoff { margin: 0; }
+
+    footer .sendoff {
+      margin-bottom: 2rem;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--paper);
+    }
+
+    .roadmap .finish-note {
+      position: absolute;
+      top: calc(100% + .75rem);
+      left: 50%;
+      padding: .45rem 1.1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--ink-deep);
+      background: var(--sky);
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(5, 12, 24, .55);
+      opacity: 0;
+      transform: translate(-50%, -.4rem);
+      pointer-events: none;
+    }
+    .roadmap.finished .finish-note { animation: finish-note 3.2s ease both; }
+    @keyframes finish-note {
+      0%       { opacity: 0; transform: translate(-50%, -.4rem); }
+      10%, 88% { opacity: 1; transform: translate(-50%, 0); }
+      100%     { opacity: 0; transform: translate(-50%, -.4rem); }
+    }
+
+    .latte { flex: none; width: 5.75rem; height: auto; display: block; overflow: visible; }
+    .latte .line   { fill: none; stroke: var(--paper); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .latte .coffee { fill: #a77a55; }
+    .latte .foam   { fill: #f3ece2; }
+    .latte .milk   { fill: none; stroke: #f3ece2; stroke-width: 3.5; stroke-linecap: round; opacity: 0; }
+
+    .js .latte .line   { stroke-dasharray: 1; animation: draw 1.65s ease both; }
+    .js .latte .coffee { animation: fade .9s ease 1.15s both; }
+    .js .latte .milk   { stroke-dasharray: 1; animation: pour 2.5s ease 1.7s both; }
+    .js .latte .heart  { transform-box: fill-box; transform-origin: 50% 60%; animation: bloom 1.3s cubic-bezier(.2,.8,.3,1.3) 3.2s both; }
+
+    .js .latte:not(.play) * { animation-play-state: paused !important; }
+
+    @keyframes draw  { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes fade  { from { opacity: 0; } }
+    @keyframes pour  {
+      0%   { opacity: 1; stroke-dashoffset: 1; }
+      30%  { opacity: 1; stroke-dashoffset: 0; }
+      80%  { opacity: 1; stroke-dashoffset: 0; }
+      100% { opacity: 0; stroke-dashoffset: 0; }
+    }
+    @keyframes bloom { from { transform: scale(0); opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .latte * { animation: none !important; }
+      .roadmap.finished .finish-note { animation: finish-note 3.2s steps(1, end) both; }
+    }
+    @media (max-width: 40rem) {
+      .latte { width: 4.5rem; }
+    }
+
+    footer .contact {
+      list-style: none;
+      margin: .9rem 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1.75rem;
+    }
+    footer .contact a {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      text-decoration: none;
+    }
+    footer .contact a:hover { text-decoration: underline; }
+    footer .contact svg { width: 1.05rem; height: 1.05rem; flex: none; }
+
+    .works-cited li.cite-feature {
+      display: flex;
+      align-items: center;
+      gap: 1rem 1.25rem;
+      padding-left: 0;
+      text-indent: 0;
+      margin-block: 0 1.75rem;
+    }
+    .cite-feature .entry {
+      flex: 1 1 12rem;
+      padding-left: 0;
+      text-indent: 0;
+    }
+
+    .src-link {
+      color: var(--sky);
+      font-size: .875em;
+      white-space: nowrap;
+      text-underline-offset: .2em;
+    }
+
+    .cite-feature .nowrap { white-space: nowrap; }
+
+    .cite-pic {
+      flex: none;
+      width: 7.5rem;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 0 0 1px var(--rule);
+    }
+    .bracelet-link { flex: none; display: block; line-height: 0; border-radius: 8px; cursor: pointer; }
+    .bracelet-link:focus-visible { outline: 2px solid var(--sky); outline-offset: 4px; }
+    .bracelet { flex: none; width: 14rem; height: auto; overflow: visible; }
+    .bracelet .string { fill: none; stroke: var(--mist); stroke-width: 1.3; stroke-linecap: round; }
+    .bracelet rect   { fill: #f3ece2; }
+    .bracelet text   { fill: var(--ink); font: 600 9px/1 Literata, Georgia, serif; text-anchor: middle; }
+    .bracelet .sky   { fill: var(--sky); }
+    .bracelet .pink  { fill: #f2b8d2; }
+    .bracelet .mist  { fill: #d6e0ee; }
+
+    .js .bracelet .string { stroke-dasharray: 1; animation: draw .8s ease both; }
+    .js .bracelet .bead   { animation: thread .45s cubic-bezier(.2,.8,.3,1.3) calc(.6s + var(--i) * 90ms) both; }
+    .js .bracelet         { transform-origin: 50% 0; animation: sway 1.8s ease-in-out 2.4s 1 both; }
+    .js .bracelet:not(.play),
+    .js .bracelet:not(.play) * { animation-play-state: paused !important; }
+    .bracelet.play:hover { animation: sway-again 1.8s ease-in-out both !important; }
+    @keyframes sway-again {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(3deg); }
+      60% { transform: rotate(-2deg); }
+      85% { transform: rotate(.8deg); }
+    }
+    @keyframes thread { from { opacity: 0; transform: translateY(-9px) scale(.6); } }
+    @keyframes sway {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(3deg); }
+      60% { transform: rotate(-2deg); }
+      85% { transform: rotate(.8deg); }
+    }
+
+    @media (max-width: 40rem) {
+      .works-cited li.cite-feature { flex-wrap: wrap; }
+      .cite-feature .entry { order: 3; flex-basis: 100%; }
+      .cite-pic { width: 6.5rem; }
+      .bracelet-link { margin-left: auto; }
+      .bracelet { width: 11rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js .bracelet, .js .bracelet *, .bracelet:hover { animation: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .title-page .rise { animation: none; opacity: 1; transform: none; }
+      .title-page .subtitle.rise { opacity: .85; }
+      .js figure.wide { opacity: 1; transform: none; transition: none; }
+      .spacing-toggle .switch,
+      .spacing-toggle .switch::after { transition: none; }
+    }
+
+    @media (max-width: 40rem) {
+      body { font-size: 1.0625rem; }
+      main section { padding-block: 3.5rem 0.5rem; }
+      blockquote { padding-left: 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="title-page">
+    <div class="column">
+      <h1 class="rise">Staying Without Approving</h1>
+      <p class="subtitle rise">How Social Media’s Social Lock and AI’s Skill Lock Normalize Dependence</p>
+      <p class="byline rise">
+        Karman Shah<br>
+        01:355:101 College Writing, Professor Masiello<br>
+        December 2026
+      </p>
+      <a class="begin rise" href="#introduction">Begin reading</a>
+    </div>
+  </header>
+
+  <nav class="roadmap" aria-label="Essay sections">
+    <ol>
+      <li><a href="#introduction"><span class="label">Introduction</span><span class="dot" aria-hidden="true"></span></a></li>
+      <li><a href="#body-1"><span class="label">The first lock</span><span class="dot" aria-hidden="true"></span></a></li>
+      <li><a href="#body-2"><span class="label">The second lock</span><span class="dot" aria-hidden="true"></span></a></li>
+      <li><a href="#conclusion"><span class="label">Conclusion</span><span class="dot" aria-hidden="true"></span></a></li>
+      <li><a href="#works-cited"><span class="label">References</span><span class="dot" aria-hidden="true"></span></a></li>
+    </ol>
+    <span class="finish-note" aria-hidden="true">Finished reading :)</span>
+  </nav>
+
+  <button class="spacing-toggle" type="button" aria-pressed="false">
+    <span class="switch" aria-hidden="true"></span>
+    Double spacing
+  </button>
+
+  <main>
+
+    <section id="introduction">
+      <div class="column">
+        <h2>Introduction</h2>
+        <p>In “When Product Markets Become Collective Traps: The Case of Social Media,” Leonardo Bursztyn et al. describe a “product market trap,” where “some users would prefer the product not to exist, yet they find it optimal to consume it” (4106). Many of the college students they studied would need money to quit TikTok or Instagram alone, yet would pay to have everyone quit together (4107). I call this a lock: a technology stays not because people have judged it good, but because leaving alone costs too much, locking the user behind it. Morgan Housel’s <i>Same as Ever</i> helps explain how such a lock forms. Following Hyman Minsky, he argues that “stability is destabilizing” (78), and that while events cannot be predicted, how “people behave” can (21). Hamsa Bastani et al.’s “Generative AI without Guardrails Can Harm Learning” and Avigail Ferdman’s “AI Deskilling Is a Structural Problem” suggest that AI adds a lock of its own: students who used GPT-4 as a “crutch” did worse on their own (Bastani et al. 1), and Ferdman argues that deskilling has “structural aspects” that willpower alone cannot fix (3002). Pixar’s <i>Toy Story 5</i>, where a tablet bought to help a shy girl (Bonnie) make friends ends up taking her toys’ place, puts both locks on screen. Together, these texts raise the question of what follows if AI stays, whether it turns out good or bad. I will argue that the verdict matters less than we think. Like social media, AI is becoming something we keep even when we would rather not, normalized into a “status quo” (Bursztyn et al. 4124). Unlike social media, it adds a second lock, since depending on it wears down, and slowly devalues, the very skills we would need to leave. We cannot predict where this leads, but we can predict how people will behave, so the real question is not whether to use AI, but who designs it and what we must protect while we do.</p>
+      </div>
+    </section>
+
+    <section id="body-1">
+      <div class="column">
+        <h2>The first lock</h2>
+        <img class="book-photo" src="same-as-ever.jpeg" alt="Me holding the book 'Same as Ever' :)" width="2061" height="2576" loading="lazy">
+        <p>Morgan Housel’s <i>Same as Ever</i> uses Hyman Minsky’s idea that “stability is destabilizing” to argue that human behavior repeats itself, and Leonardo Bursztyn et al.’s account of the social media “trap” in “When Product Markets Become Collective Traps: The Case of Social Media” follows the same pattern, but with one key difference: in Housel’s markets, the instability ends in a crash that restarts the cycle, while in social media it settles into a normal state that people rationally choose to stay in. This difference matters because a trap that never crashes never forces anyone to fix it. In the chapter “Calm Plants the Seeds of Crazy,” Housel introduces Minsky’s theory as a chain of reasonable steps:</p>
+        <blockquote>
+          <p>The idea isn’t heavy on math and formulas. It describes a psychological process that basically goes like this:</p>
+          <ul>
+            <li>When an economy is stable, people get optimistic.</li>
+            <li>When people get optimistic, they go into debt.</li>
+            <li>When they go into debt, the economy becomes unstable.</li>
+          </ul>
+          <p>Minsky’s big idea was that stability is destabilizing. A lack of recessions actually plants the seeds of the next recession, which is why we can never get rid of them. . . . A growing belief that things will be okay pushes us—like a law of physics—toward something not going okay. <span class="cite">(Housel 78–79)</span></p>
+        </blockquote>
+        <p>Housel calls this “a psychological process,” and the bullet points show how that process works. Each step starts with the word the last step ended on. “[O]ptimistic” turns into “When people get optimistic,” and “debt” turns into “When they go into debt.” Every result becomes the next cause, so the reader moves from “stable” to “unstable” without a single point where the chain could be broken. An important nuance here is that none of the steps is a mistake. Feeling “optimistic” when the economy is stable is reasonable, and so is borrowing when one is optimistic. The verbs also take the decision away from people: people “get” optimistic the way one gets tired, the economy “becomes” unstable, and a “growing belief” “pushes us—like a law of physics.” A law of physics does not need anyone to choose it. Later in the same chapter, Housel puts more light on this with a thought experiment about a stock market that never falls, where buying as much as possible “would be the reasonable thing to do!” and where “the mere idea of stability causes a smart and rational movement toward bidding asset prices up high enough to cause instability” (79–80). “Smart and rational” is the key phrase here, since the instability is built out of good decisions, not bad ones. However, the chain also ends somewhere. The instability arrives as a “recession,” and markets are “crushed at the first sniff of anything less than perfection” (80). The crash is painful, but it is visible, and it restarts the cycle, which is why Housel says “we can never get rid of” recessions (79). In “When Product Markets Become Collective Traps,” Bursztyn et al. find the same kind of chain in social media, but with a different ending:</p>
+        <blockquote>
+          <p>In the presence of such externalities to nonusers, standard measures of consumer surplus that take aggregate consumption of a product as given do not appropriately capture the welfare of its users. In particular, when nonuser utility is negative, these measures overstate the total welfare associated with the product because they use an incorrect outside option, namely, not consuming the product while holding fixed others’ consumption. Instead, the relevant outside option for calculating welfare in the presence of negative nonuser utility is the nonexistence of the product market. Negative nonuser utility can also give rise to product market traps: a situation similar to a Prisoner’s Dilemma where some users would prefer the product not to exist, yet they find it optimal to consume it. In such traps, some users’ utility is negative but would have been even more negative had they not used the product, which is why they continue using it. Such traps can arise from social forces even with fully rational expectations and without behavioral frictions, such as a lack of self-control and naïveté. <span class="cite">(Bursztyn et al. 4106)</span></p>
+        </blockquote>
+        <p>The passage starts with a problem of measurement before it names the trap. “Outside option” refers to what a person compares a product against when deciding whether it is worth it. The usual measure asks what happens if one person stops using the product “while holding fixed others’ consumption,” i.e., everyone else keeps using it. Bursztyn et al. call this an “incorrect outside option” because quitting alone is not the same as the product not existing: the person who quits alone is also left out. The “relevant outside option” is instead “the nonexistence of the product market,” a world where no one uses it. The word “overstate” matters here. The usual measure does not just miss something; it makes the product look better than it actually is, because part of what people are “paying” to keep is really just avoiding being left out. Only after this correction does the trap become visible. The word that holds the next sentence together is “yet”—users “would prefer the product not to exist, yet they find it optimal to consume it.” What people want and what they do point in opposite directions, and “optimal” makes it clear that using the product is not a slip. The authors also rule out the explanation most readers would expect, addiction, by saying the trap can happen “even with fully rational expectations and without behavioral frictions, such as a lack of self-control and naïveté.” “Fully rational” runs parallel to the “smart and rational” movement in <i>Same as Ever</i> (Housel 80): in both texts, no one is making an error. The phrase “negative but would have been even more negative” shows how the trap works. Users are not choosing between good and bad, but between bad and worse, and “which is why they continue using it” turns that comparison into a reason to stay. Later in the paper, the authors explain why no one breaks out: users “would like to coordinate with others to not consume, but they cannot commit. They are ‘trapped’ into consuming because others do so” (Bursztyn et al. 4112). “Cannot commit” is the important phrase, because it connects their explanation to the Prisoner’s Dilemma. Each person would prefer that everyone stop using the product, but since no one can guarantee that others will quit, continuing to use it becomes the rational choice for each individual, even though everyone would be better off quitting together.</p>
+      </div>
+
+      <figure class="wide fig-chart">
+        <img src="prisoners-dilemma.png" alt="Britannica diagram of the Prisoner’s Dilemma: if both prisoners confess, each gets 5 years; if one confesses and the other stays silent, the confessor goes free and the other gets 20 years; if both stay silent, each gets 1 year." width="1600" height="1600" loading="lazy">
+        <figcaption><b>Fig. 1.</b> The Prisoner’s Dilemma. From “Game Theory: The Prisoner’s Dilemma,” <i>Encyclopædia Britannica</i>, <a href="https://www.britannica.com/science/game-theory/The-prisoners-dilemma" target="_blank" rel="noopener">www.britannica.com/science/game-theory/The-prisoners-dilemma</a>.</figcaption>
+      </figure>
+
+      <figure class="wide fig-chart">
+        <img src="social-media-as-prisoners-dilemma.png" alt="The social media trap as a Prisoner’s Dilemma: two students each choose to stay on or quit. Staying on scores higher whatever the other does, so both stay (2 and 2), even though both quitting (3 and 3) would leave both better off." width="1600" height="1780" loading="lazy">
+        <figcaption><b>Fig. 2.</b> The social media trap as a Prisoner’s Dilemma.</figcaption>
+      </figure>
+
+      <div class="column">
+        <p>“Continue” is the word Housel’s chain does not have. Minsky’s instability ends in a break, while Bursztyn et al.’s ends in continuing. Their results match Housel’s calm almost exactly: users’ utility is “positive when they are among the few ones in their college using it but negative in the status quo case where the rest of their school uses it as well,” so people who are “initially interested in using social media . . . become worse off (both as users and nonusers) as overall use increases” (Bursztyn et al. 4124). The calm here is early adoption, and every new user plants another seed, but the “crazy” is not a crash; it is the “status quo.” Superposing the two texts shows that Housel’s pattern does repeat in technology, but in a quieter form that lasts longer: the instability never shows up as a crisis, because it becomes part of everyday life as the “optimal” thing to do. In the opening chapter of <i>Same as Ever</i>, “Hanging by a Thread,” Housel bets that people “will still respond to . . . social persuasion in the same way” (21), and the trap Bursztyn et al. describe is social persuasion at work, since the fear of missing out is the most common reason users give for staying on platforms they would rather not exist (Bursztyn et al. 4131). This is also why asking whether a technology is good or bad is less useful than it seems. Many of the same users who need around fifty dollars to deactivate their accounts alone would pay to have everyone, themselves included, deactivate (Bursztyn et al. 4107, 4121), so the answer flips depending on which “outside option” we compare against: one person leaving, or the product not existing at all. Hence, the verdict is not a fact about the product; it depends on the question we ask. If the instability of a trap looks like continuing instead of collapsing, there is no crash to wait for, and Housel’s warning in “Calm Plants the Seeds of Crazy” that “things can become the most dangerous when people perceive them to be the safest” (83) applies with even more force. The question then becomes what happens when the next technology does not just hold our attention but does the very work we would need in order to leave.</p>
+      </div>
+
+      <figure class="wide">
+        <p class="clip-note">(The video will automatically pause at the end of the clip. Plays 0:09 to 2:25)</p>
+        <div class="video">
+          <iframe class="clip" data-start="9" data-end="145" src="https://www.youtube-nocookie.com/embed/eLp2tPZqZjY?start=9&amp;end=145&amp;rel=0&amp;enablejsapi=1"
+                  title="Toy Story 5 clip: Bonnie gets Lilypad (0:09 to 2:25)"
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen></iframe>
+        </div>
+        <figcaption><b>Fig. 3.</b> <i>Toy Story 5</i> (0:09–2:25). Bonnie’s parents buy Lilypad so she can “make connections,” and Lilypad gets her a “friend” in seconds without anyone being in the room. Jessie’s reply, “A real friend would actually be here,” is Razinsky’s point in one line: personalization builds “a world catered especially for us” and takes away the friction of real others (4797).</figcaption>
+      </figure>
+    </section>
+
+    <section id="body-2">
+      <div class="column">
+        <h2>The second lock</h2>
+        <p>In Bursztyn et al.’s trap, people stay because other people stay, but AI adds a second lock: using it can wear down the very skill a person would need in order to leave. Hamsa Bastani et al.’s “Generative AI without Guardrails Can Harm Learning” shows this lock forming in a classroom, and Avigail Ferdman’s “AI Deskilling Is a Structural Problem” explains why it cannot be opened by willpower alone. Read together, they show that with AI, the “outside option” does not just look bad because of others; it gets worse because of us, which turns Bursztyn et al.’s “cannot commit” into something closer to “cannot.” In a field experiment with nearly a thousand high school math students, Bastani et al. gave one group a tutor that works like ChatGPT (“GPT Base”), another group a tutor built with safeguards for learning (“GPT Tutor”), and a third group only their books and notes:</p>
+        <blockquote>
+          <p>First, students in the GPT Tutor (resp., GPT Base) arm perform 127% (resp., 48%) better on the practice problems compared to students in the control arm. . . . Second, on the exam, students in the GPT Base arm perform statistically significantly worse than students in the control arm by 17%; this negative effect is essentially eradicated in the GPT Tutor arm, though we still do not observe a positive effect. These results suggest that while access to generative AI can improve performance, it can substantially inhibit learning without appropriate guardrails. . . . Furthermore, an analysis of student interactions shows that students often use GPT Base as a “crutch” by asking for and copying solutions, but they use GPT Tutor in more substantive ways like asking for help or independently attempting answers. Finally, we find evidence that students do not perceive any reduction in their learning or subsequent performance as a consequence of copying solutions, suggesting they are not aware of how generative AI can impede their learning. <span class="cite">(Bastani et al. 2)</span></p>
+        </blockquote>
+        <p>Bastani et al.’s results show that the help and the harm come from the same use, and that the harm stays hidden from the people it happens to. The two findings mirror each other: students “perform . . . better” with the tool and “perform . . . worse” without it. The authors also separate “performance” from “learning,” since AI can “improve performance” while it can “substantially inhibit learning.” In other words, the tool improves the result while weakening the person producing it. “Crutch” encapsulates this. A crutch is useful when a leg is hurt, but leaning on it when the leg is fine weakens the leg, and the weakness only shows once the crutch is taken away, which is exactly what the “closed-book, closed-laptop exam” did (2). The most common message students sent GPT Base was simply “What is the answer?” (5). An important nuance here is the word “copying”: no one forced the students to copy. They chose to, the same way Bursztyn et al.’s users “find it optimal” to stay. The exam also works as a new “outside option.” In Bursztyn et al., quitting alone was bad because of other people; here, working without AI is worse because the person has practiced less. And since students “do not perceive any reduction” in their learning, the loss feels like nothing while it is happening. It is “calm” in Housel’s sense. The authors put it plainly: these tools “can make tasks significantly easier for humans,” but they “come with the risk of deteriorating our ability to effectively learn some of the skills required to solve these tasks” (6). Ferdman explains why simply noticing this and choosing better is not enough:</p>
+        <blockquote>
+          <p>Yet given AI’s rapid integration into our socio-technical environment, it’s unrealistic to expect persons to be ‘virtuous superheroes’ (Mitcham 2024) and will themselves to resist deskilling. In other words, framing deskilling as a matter of individual responsibility—expecting people to simply will themselves to cultivate ‘the arts of personhood’—overlooks crucial structural aspects of the problem. To a large extent, we develop and exercise our epistemic, moral, social, and creative capacities in response to our social and material environment (Ferdman 2019). A deficient environment can lead to deskilling of our core human capacities, and to the subsequent devaluation of their worth as they continue to weaken. <span class="cite">(Ferdman 3001–02)</span></p>
+        </blockquote>
+        <p>Ferdman moves the problem from the person to their environment, which means the student who copies is not where the problem starts. “Virtuous superheroes” makes this clear: if resisting takes a superhero, then for ordinary people it is not a real choice. The word “simply” in “simply will themselves” mocks the idea that this is easy. “In response to our social and material environment” puts light on how skills grow: they answer to what our surroundings ask of us. So in a classroom where the answer is always one message away, the skill is never called on. The most important phrase is “devaluation of their worth as they continue to weaken”—as the skill fades, so does how much we value it. Ferdman explains this later: someone who develops a capacity “in a shallow way” cannot learn to value its “more masterful levels,” and so “will not be inclined to become properly skilled, thereby entrenching a shallow level of the capacities” (3005). This is where the second lock fully closes. A person may not only be unable to leave, but stop wanting to. Ferdman’s refusal to blame willpower runs parallel to Bursztyn et al.’s “fully rational” users. She even says that when social media users are “herded to behave in certain ways,” this “is not because the users are ignorant in a sense in which they are blameworthy” (3005). Superposing the three texts shows how AI’s trap differs from social media’s. In Figure 2, the way out was for everyone to quit together, since the “both quit” cell was better for both. With AI, I extrapolate that even this cell shrinks over time, because the people who quit together would have to do the work themselves with skills they never practiced, and might no longer value. Social media locks people in through others, while AI can also lock them in through themselves. Hence, “choosing” AI is not the same as freely choosing it, since the alternative is being worn down by the choice itself. That being said, Bastani et al.’s own results leave an opening: the same GPT-4 model harmed learning in one design, while in the other the harm was “essentially eradicated” (2). The trap is not built into AI itself but into how it is built, which is why Ferdman ends by calling for “capacity-conducive environments” (3001). The question then becomes who designs that environment, and what they design it for.</p>
+      </div>
+
+      <figure class="wide">
+        <p class="clip-note">(The video will automatically pause at the end of the clip. Plays 6:01 to 7:06)</p>
+        <div class="video">
+          <iframe class="clip" data-start="361" data-end="426" src="https://www.youtube-nocookie.com/embed/eLp2tPZqZjY?start=361&amp;end=426&amp;rel=0&amp;enablejsapi=1"
+                  title="Toy Story 5 clip: Jessie and Woody talk about Lilypad (6:01 to 7:06)"
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen></iframe>
+        </div>
+        <figcaption><b>Fig. 4.</b> <i>Toy Story 5</i> (6:01–7:06). Woody says toys are being abandoned every day, and Jessie calls Lilypad a “leech” that keeps Bonnie staring at her screen. Woody’s line, “Toys are for play, but tech is for everything,” matches Ferdman’s warning that AI is “trained to do everything for everyone” (Gebru and Torres, qtd. in Ferdman 3007): when one device does everything, the activities that build our skills, like play, quietly drop out, so Jessie’s fear is more than nostalgia.</figcaption>
+      </figure>
+    </section>
+
+    <section id="conclusion">
+      <div class="column">
+        <h2>Conclusion</h2>
+        <p>Read together, Housel, Bursztyn et al., Bastani et al., and Ferdman show that a technology does not stay because we have judged it good, but because it locks us in. Social media’s lock is social, in that people stay because others stay, and the instability Housel expects to end in a crash settles instead into a “status quo” that everyone normalizes. AI adds a second lock that is personal since using it wears down the skill we would need to leave, and as the skill weakens, so does how much we value it, as deskilling leads to “the subsequent devaluation of their worth” (Ferdman 3002). This second lock is harder to see, because what we stop valuing, we stop missing. This is why the question of whether AI is good or bad matters less than it seems. The verdict flips with the “outside option” we compare against, but the behavior does not, which follows Housel’s own method: “to base predictions on how people behave rather than on specific events” (21). That being said, this argument has its limits. Bursztyn et al. studied college students over four weeks, and Bastani et al. one subject at one school. Not every technology locks us in either: navigation apps did not, and Ferdman admits that “deskilling of activities like . . . coding may be innocuous” (3002). What matters is design, since the same model harmed learning in one tutor and not in the other. Being a CS student, I understand that these systems can be built around the user’s welfare instead of profit. The “not interested” button shows both sides. It does give users some choice, but a recommender learns from what we click and watch, not just from the button we press, so content that is appealing but not good for us keeps coming back, because these technologies are “designed in specific ways to keep users engaged with them” (Ferdman 3005). The two locks are now also feeding each other. Social media already uses AI to build “a world catered especially for us” (Razinsky 4797), while AI models learn from text that includes social media, which makes this feedback loop even harder to predict, since “[e]vents compound in unfathomable ways” (Housel 21). We can see the pattern, not where it leads. This creates a paradox: the better AI gets, the less a skill seems worth learning, yet AI still needs people who can “check its outputs” (Bastani et al. 1), so those who keep a skill become rarer and worth more. But a skill “requires practice” (Ferdman 3003), so becoming that person means struggling alone exactly when AI is most tempting. Since one person cannot leave alone, the fix has to be shared. Stricter limits on AI and social media use in the teenage years, when skills are first built, would act as the commitment Bursztyn et al.’s users “cannot” make on their own, i.e., if no one in the group uses it, no one is left out. Design rules that make the “not interested” button actually count would help too. I also see a comfort crisis forming, where people choose hard things on purpose, like marathons and “dopamine detoxes,” and soon perhaps “AI detoxes” among programmers. This shows that people can feel the lock, but it still asks everyone to be Ferdman’s “virtuous superheroes” (3005), which is why design matters more than willpower. Housel warns that “it’s never intuitive how big something can grow from a small beginning” (21). That leaves us with one question in the end: which small design choice made today will we, looking back, call inevitable?</p>
+      </div>
+    </section>
+
+    <section id="works-cited" class="works-cited">
+      <div class="column">
+        <h2>References</h2>
+        <ol>
+
+          <li class="cite-feature">
+            <img class="cite-pic" src="toy-story-cool.png" alt="Illustration of Jessie, Buzz and Bullseye in sunglasses inside a chat bubble" width="2270" height="1053" loading="lazy">
+            <span class="entry"><i>Toy Story 5</i>.<br><span class="nowrap">Pixar Animation Studios, 2026.</span></span>
+            <a class="bracelet-link" href="https://youtu.be/XwCWKSO0F8s?si=BXa-5Q9hyq5W1I00" target="_blank" rel="noopener" aria-label="Friendship bracelet that spells TOY STORY 5 (opens a YouTube video in a new tab)">
+            <svg class="bracelet" viewBox="0 0 220 76" aria-hidden="true">
+            <path class="string" pathLength="1" d="M8 14 Q110 62 212 14"/>
+            <g transform="translate(8.1 14.0) rotate(25.2)"><g class="bead" style="--i:0"><circle r="4.6" class="sky"/></g></g><g transform="translate(20.1 19.4) rotate(22.5)"><g class="bead" style="--i:1"><circle r="4.6" class="pink"/></g></g><g transform="translate(32.5 24.1) rotate(19.7)"><g class="bead" style="--i:2"><circle r="4.6" class="mist"/></g></g><g transform="translate(45.0 28.3) rotate(16.7)"><g class="bead" style="--i:3"><rect x="-6.2" y="-6.2" width="12.4" height="12.4" rx="2.4"/><text y="3.3">T</text></g></g><g transform="translate(57.8 31.7) rotate(13.5)"><g class="bead" style="--i:4"><rect x="-6.2" y="-6.2" width="12.4" height="12.4" rx="2.4"/><text y="3.3">O</text></g></g><g transform="translate(70.6 34.4) rotate(10.3)"><g class="bead" style="--i:5"><rect x="-6.2" y="-6.2" width="12.4" height="12.4" rx="2.4"/><text y="3.3">Y</text></g></g><g transform="translate(83.7 36.4) rotate(6.9)"><g class="bead" style="--i:6"><circle r="4.6" class="sky"/></g></g><g transform="translate(96.8 37.6) rotate(3.5)"><g class="bead" style="--i:7"><rect x="-6.2" y="-6.2" width="12.4" height="12.4" rx="2.4"/><text y="3.3">S</text></g></g><g transform="translate(110.1 38.0) rotate(-0.0)"><g class="bead" style="--i:8"><rect x="-6.2" y="-6.2" width="12.4" height="12.4" rx="2.4"/><text y="3.3">T</text></g></g><g transform="translate(123.3 37.6) rotate(-3.5)"><g class="bead" style="--i:9"><rect x="-6.2" y="-6.2" width="12.4" height="12.4" rx="2.4"/><text y="3.3">O</text></g></g><g transform="translate(136.4 36.4) rotate(-6.9)"><g class="bead" style="--i:10"><rect x="-6.2" y="-6.2" width="12.4" height="12.4" rx="2.4"/><text y="3.3">R</text></g></g><g transform="translate(149.5 34.4) rotate(-10.3)"><g class="bead" style="--i:11"><rect x="-6.2" y="-6.2" width="12.4" height="12.4" rx="2.4"/><text y="3.3">Y</text></g></g><g transform="translate(162.3 31.7) rotate(-13.6)"><g class="bead" style="--i:12"><circle r="4.6" class="pink"/></g></g><g transform="translate(175.1 28.2) rotate(-16.7)"><g class="bead" style="--i:13"><rect x="-6.2" y="-6.2" width="12.4" height="12.4" rx="2.4"/><text y="3.3">5</text></g></g><g transform="translate(187.6 24.1) rotate(-19.7)"><g class="bead" style="--i:14"><circle r="4.6" class="mist"/></g></g><g transform="translate(200.0 19.3) rotate(-22.5)"><g class="bead" style="--i:15"><circle r="4.6" class="pink"/></g></g><g transform="translate(212.0 14.0) rotate(-25.2)"><g class="bead" style="--i:16"><circle r="4.6" class="sky"/></g></g>
+          </svg>
+            </a>
+          </li>
+          <li>Bastani, Hamsa, et al. “Generative AI without Guardrails Can Harm Learning: Evidence from High School Mathematics.” <i>Proceedings of the National Academy of Sciences</i>, vol. 122, no. 26, 2025, e2422633122, doi:10.1073/pnas.2422633122. <a class="src-link" href="https://www.pnas.org/doi/epdf/10.1073/pnas.2422633122" target="_blank" rel="noopener">link</a></li>
+          <li>Bursztyn, Leonardo, et al. “When Product Markets Become Collective Traps: The Case of Social Media.” <i>American Economic Review</i>, vol. 115, no. 12, 2025, pp. 4105–36, doi:10.1257/aer.20231468. <a class="src-link" href="https://raw.githubusercontent.com/cproth/papers/master/collectivetraps_final.pdf" target="_blank" rel="noopener">link</a></li>
+          <li>Ferdman, Avigail. “AI Deskilling Is a Structural Problem.” <i>AI &amp; Society</i>, vol. 41, 2026, pp. 3001–13, doi:10.1007/s00146-025-02686-z. <a class="src-link" href="https://link.springer.com/article/10.1007/s00146-025-02686-z" target="_blank" rel="noopener">link</a></li>
+          <li>“Game Theory: The Prisoner’s Dilemma.” <i>Encyclopædia Britannica</i>, www.britannica.com/science/game-theory/The-prisoners-dilemma. Accessed 13 Dec. 2026. <a class="src-link" href="https://www.britannica.com/science/game-theory/The-prisoners-dilemma" target="_blank" rel="noopener">link</a></li>
+          <li>Housel, Morgan. <i>Same as Ever: A Guide to What Never Changes</i>. Portfolio/Penguin, 2023.</li>
+          <li>Razinsky, Liran. “Self and Others in Algorithmic Governmentality: Between Hyper-Individuation and Disindividuation.” <i>AI &amp; Society</i>, vol. 41, 2026, pp. 4791–806, doi:10.1007/s00146-025-02810-z.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="column">
+      <div class="sendoff-row">
+        <p class="sendoff">if you made it this far, go have ice cream or a latte!! :)<br>you’ve earned it!</p>
+
+        <svg class="latte" viewBox="0 0 120 106" aria-hidden="true">
+          <path class="milk" d="M60 2 V44" pathLength="1"/>
+          <ellipse class="line" cx="60" cy="97" rx="46" ry="6.5" pathLength="1"/>
+          <path class="line" d="M24 46 L30 86 Q32 91 39 91 L81 91 Q88 91 90 86 L96 46" pathLength="1"/>
+          <path class="line" d="M95.5 53 C112 52 113 76 91 77" pathLength="1"/>
+          <ellipse class="coffee" cx="60" cy="46" rx="35" ry="7.5"/>
+          <ellipse class="line" cx="60" cy="46" rx="36" ry="8" pathLength="1"/>
+          <path class="foam heart" d="M60 51.5 C51 46.5 49.5 41 54.5 40 C57.3 39.5 59.2 41 60 42.8 C60.8 41 62.7 39.5 65.5 40 C70.5 41 69 46.5 60 51.5 Z"/>
+        </svg>
+      </div>
+      <p>Karman Shah, College Writing, Rutgers University, 2026.</p>
+      <ul class="contact">
+        <li>
+          <a href="https://www.linkedin.com/in/karmanshah/" target="_blank" rel="noopener">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+            </svg>
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a href="mailto:karman.shah@rutgers.edu">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+            karman.shah@rutgers.edu
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+
+      var toggle = document.querySelector(".spacing-toggle");
+      function setSpacing(on) {
+        document.documentElement.classList.toggle("double-spaced", on);
+        toggle.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      var saved = false;
+      try { saved = localStorage.getItem("doubleSpaced") === "1"; } catch (e) {}
+      setSpacing(saved);
+      toggle.addEventListener("click", function () {
+        var on = toggle.getAttribute("aria-pressed") !== "true";
+        setSpacing(on);
+        try { localStorage.setItem("doubleSpaced", on ? "1" : "0"); } catch (e) {}
+      });
+
+      var nav = document.querySelector(".roadmap");
+      var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+      var targets = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+      var ticking = false;
+      var finishedOnce = false;
+
+      function updateRoadmap() {
+        var doc = document.documentElement;
+        var maxScroll = doc.scrollHeight - window.innerHeight;
+        var y = window.scrollY + window.innerHeight * 0.35;
+        var tops = targets.map(function (t) { return t.getBoundingClientRect().top + window.scrollY; });
+        var n = links.length;
+        var pos = 0;
+
+        if (window.scrollY >= maxScroll - 2) {
+          pos = n - 1;
+        } else if (y >= tops[0]) {
+          for (var i = 0; i < n; i++) {
+            var start = tops[i];
+            var end = i + 1 < n ? tops[i + 1] : doc.scrollHeight;
+            if (y >= start && y < end) { pos = i + (y - start) / (end - start); break; }
+          }
+        }
+
+        var current = Math.min(n - 1, Math.floor(pos + 0.001));
+        nav.style.setProperty("--fill", Math.min(1, pos / (n - 1)));
+        links.forEach(function (a, i) {
+          a.classList.toggle("passed", i <= current);
+          if (i === current && y >= tops[0]) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+        nav.classList.toggle("shown", window.scrollY > window.innerHeight * 0.6);
+
+        if (!finishedOnce && maxScroll > 0 && window.scrollY >= maxScroll - 2) {
+          finishedOnce = true;
+          nav.classList.add("finished");
+          setTimeout(function () { nav.classList.remove("finished"); }, 3400);
+        }
+        ticking = false;
+      }
+      window.addEventListener("scroll", function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateRoadmap); }
+      }, { passive: true });
+      window.addEventListener("resize", updateRoadmap);
+      updateRoadmap();
+
+      var latte = document.querySelector(".latte");
+      if (latte) {
+        if ("IntersectionObserver" in window) {
+          var latteObserver = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting) return;
+            latteObserver.disconnect();
+            latte.classList.add("play");
+          }, { threshold: 0.9 });
+          latteObserver.observe(latte);
+        } else {
+          latte.classList.add("play");
+        }
+      }
+
+      var bracelet = document.querySelector(".bracelet");
+      if (bracelet) {
+        if ("IntersectionObserver" in window) {
+          var braceletObserver = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting) return;
+            braceletObserver.disconnect();
+            bracelet.classList.add("play");
+          }, { threshold: 0.9 });
+          braceletObserver.observe(bracelet);
+        } else {
+          bracelet.classList.add("play");
+        }
+      }
+
+      var figures = document.querySelectorAll("figure.wide");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("seen");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -10% 0px" });
+        figures.forEach(function (f) { io.observe(f); });
+      } else {
+        figures.forEach(function (f) { f.classList.add("seen"); });
+      }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var frames = document.querySelectorAll("iframe.clip");
+      if (!frames.length) return;
+      window.onYouTubeIframeAPIReady = function () {
+        frames.forEach(function (frame) {
+          var start = +frame.dataset.start, end = +frame.dataset.end, timer = null;
+          var player = new YT.Player(frame, {
+            events: {
+              onStateChange: function (e) {
+                clearInterval(timer);
+                if (e.data !== YT.PlayerState.PLAYING) return;
+                timer = setInterval(function () {
+                  var t = player.getCurrentTime();
+                  if (t >= end - 0.25) {
+                    player.pauseVideo();
+                    player.seekTo(start, true);
+                    clearInterval(timer);
+                  } else if (t < start - 1) {
+                    player.seekTo(start, true);
+                  }
+                }, 250);
+              }
+            }
+          });
+        });
+      };
+      var tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    })();
+  </script>
+</body>
+</html>
